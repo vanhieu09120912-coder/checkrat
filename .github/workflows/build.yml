@@ -1,0 +1,21 @@
+name: Build
+on:
+  push:
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Unzip source
+        run: unzip -q RatScanner-source.zip
+      - name: Build
+        run: mvn -B -f RatScanner/pom.xml package
+      - uses: actions/upload-artifact@v4
+        with:
+          name: RatScanner-jar
+          path: RatScanner/target/RatScanner-1.0.jar
